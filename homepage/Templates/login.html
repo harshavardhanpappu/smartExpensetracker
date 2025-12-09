@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartExpensive — Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0891b2;
+            --accent: #1e293b;
+            --text-light: #f1f5f9;
+            --text-muted: #64748b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --bg-light: #f8fafc;
+            --border-light: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #5a3a8f 50%, #764ba2 75%, #667eea 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating orbs */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 500px;
+            height: 500px;
+            background: rgba(30, 64, 175, 0.3);
+            top: -150px;
+            right: -150px;
+            animation: float 25s ease-in-out infinite;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: rgba(8, 145, 178, 0.2);
+            bottom: -100px;
+            left: -100px;
+            animation: float 30s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-40px) scale(1.1); }
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 
+                0 25px 50px rgba(30, 64, 175, 0.15),
+                0 0 1px rgba(30, 64, 175, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            animation: cardEnter 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+                filter: blur(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: slideDown 0.8s ease 0.2s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-box {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 15px 40px rgba(30, 64, 175, 0.25);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        h1 {
+            font-size: 32px;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .login-mode-toggle {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 4px;
+            margin-top: 12px;
+            animation: slideUp 0.8s ease 0.3s both;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .toggle-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Section */
+        .form-group {
+            margin-bottom: 20px;
+            animation: slideUp 0.8s ease both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.35s; }
+        .form-group:nth-child(2) { animation-delay: 0.45s; }
+        .form-group:nth-child(3) { animation-delay: 0.55s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            font-size: 14px;
+            background: var(--bg-light);
+            color: var(--accent);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            outline: none;
+            font-family: inherit;
+        }
+
+        input::placeholder {
+            color: rgba(30, 41, 59, 0.4);
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .pwd-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s ease;
+            padding: 4px 8px;
+        }
+
+        .pwd-toggle:hover {
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        /* Options Row */
+        .options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+            font-size: 13px;
+            animation: slideUp 0.8s ease 0.65s both;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--primary);
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        .checkbox-label {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .forgot-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .forgot-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 28px 0;
+            animation: slideUp 0.8s ease 0.7s both;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-light);
+        }
+
+        .divider-text {
+            padding: 0 12px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Social Login */
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+            animation: slideUp 0.8s ease 0.75s both;
+        }
+
+        .social-btn {
+            padding: 12px 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            background: white;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            background: rgba(30, 64, 175, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.15);
+        }
+
+        .social-btn i {
+            font-size: 16px;
+        }
+
+        .social-btn.google {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+            border: none;
+            color: white;
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.25);
+        }
+
+        .social-btn.google:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(30, 64, 175, 0.35);
+        }
+
+        .social-btn.microsoft {
+            background: #f3f4f6;
+        }
+
+        .social-btn.apple {
+            background: #1f2937;
+            color: white;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+            animation: slideUp 0.8s ease 0.8s both;
+        }
+
+        button[type="submit"],
+        .btn-demo {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
+            grid-column: 1 / -1;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(30, 64, 175, 0.4);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .btn-demo {
+            background: rgba(30, 64, 175, 0.1);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-demo:hover {
+            background: rgba(30, 64, 175, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.2);
+        }
+
+        /* Messages */
+        .message {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: center;
+            opacity: 0;
+            animation: slideUp 0.4s ease forwards;
+            font-weight: 500;
+        }
+
+        .message.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-left: 3px solid var(--danger);
+        }
+
+        .message.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-left: 3px solid var(--success);
+        }
+
+        .error-text {
+            color: var(--danger);
+            font-size: 12px;
+            margin-top: 6px;
+            opacity: 0;
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        /* Sign Up Link */
+        .signup-link {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+            animation: slideUp 0.8s ease 0.85s both;
+        }
+
+        .signup-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .signup-link a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+
+            .social-btn.google {
+                grid-column: auto;
+            }
+
+            .logo-box {
+                width: 64px;
+                height: 64px;
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper">
+            <div class="card">
+                <!-- Header -->
+                <div class="header">
+                    <div class="logo-box">💰</div>
+                    <h1>SmartExpensive</h1>
+                    <p class="subtitle">Smart Expense Management</p>
+                    <div class="login-mode-toggle">
+                        <button class="toggle-btn active" onclick="switchMode('login')">Sign In</button>
+                        <button class="toggle-btn" onclick="switchMode('signup')">Sign Up</button>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="login-form" novalidate>
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <input
+                                id="email"
+                                type="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            />
+                        </div>
+                        <div id="emailError" class="error-text"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                minlength="6"
+                                required
+                            />
+                            <button type="button" class="pwd-toggle" id="pwdToggle">👁️</button>
+                        </div>
+                        <div id="passwordError" class="error-text"></div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="options">
+                        <div class="checkbox-wrapper">
+                            <input id="remember" type="checkbox" />
+                            <label for="remember" class="checkbox-label">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <!-- Sign In Button -->
+                    <button type="submit" class="btn-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0;">
+                        <button type="submit" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3); grid-column: 1 / -1; padding: 14px 20px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Sign In</button>
+                        <button type="button" id="demoBtn" class="btn-demo" style="background: rgba(30, 64, 175, 0.1); color: var(--primary); border: 2px solid var(--primary); padding: 14px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Demo</button>
+                    </button>
+
+                    <!-- Message -->
+                    <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+                </form>
+
+                <!-- Signup Form (Hidden by default) -->
+                <form id="signupForm" class="signup-form" style="display: none;" novalidate>
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <div class="input-wrapper">
+                            <input
+                                id="fullname"
+                                type="text"
+                                name="fullname"
+                                placeholder="John Doe"
+                                required
+                            />
+                        </div>
+                        <div id="nameError" class="error-text"></div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <input
+                                id="signup-email"
+                                type="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            />
+                        </div>
+                        <div id="signupEmailError" class="error-text"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <div class="input-wrapper">
+                            <input
+                                id="signup-password"
+                                type="password"
+                                name="password"
+                                placeholder="At least 8 characters"
+                                minlength="8"
+                                required
+                            />
+                            <button type="button" class="pwd-toggle" id="signupPwdToggle">👁️</button>
+                        </div>
+                        <div id="signupPasswordError" class="error-text"></div>
+                    </div>
+
+                    <!-- Sign Up Button -->
+                    <button type="submit" style="width: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3); padding: 14px 20px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 24px;">Create Account</button>
+
+                    <!-- Message -->
+                    <div id="signupMessage" class="message" role="status" aria-live="polite"></div>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span class="divider-text">Or continue with</span>
+                </div>
+
+                <!-- Social Login -->
+                <div class="social-login">
+                    <button type="button" class="social-btn google" onclick="loginWithGoogle()">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button type="button" class="social-btn microsoft" onclick="loginWithMicrosoft()">
+                        <i class="fab fa-microsoft"></i>
+                    </button>
+                    <button type="button" class="social-btn apple" onclick="loginWithApple()">
+                        <i class="fab fa-apple"></i>
+                    </button>
+                </div>
+
+                <!-- Sign Up Link -->
+                <div class="signup-link">
+                    Don't have an account? <a href="#signup">Sign up free</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form Elements
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const pwdToggle = document.getElementById('pwdToggle');
+        const remember = document.getElementById('remember');
+        const demoBtn = document.getElementById('demoBtn');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const formMessage = document.getElementById('formMessage');
+
+        // Signup Elements
+        const fullname = document.getElementById('fullname');
+        const signupEmail = document.getElementById('signup-email');
+        const signupPassword = document.getElementById('signup-password');
+        const signupPwdToggle = document.getElementById('signupPwdToggle');
+        const signupMessage = document.getElementById('signupMessage');
+
+        // Load saved email
+        if (localStorage.getItem('smartexpensive.remember') === 'true') {
+            email.value = localStorage.getItem('smartexpensive.email') || '';
+            remember.checked = true;
+        }
+
+        // Mode Switching
+        function switchMode(mode) {
+            const buttons = document.querySelectorAll('.toggle-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (mode === 'login') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                event.target.classList.add('active');
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                event.target.classList.add('active');
+            }
+        }
+
+        // Password Toggle
+        pwdToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            const isHidden = password.type === 'password';
+            password.type = isHidden ? 'text' : 'password';
+            pwdToggle.textContent = isHidden ? '🙈' : '👁️';
+        });
+
+        signupPwdToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            const isHidden = signupPassword.type === 'password';
+            signupPassword.type = isHidden ? 'text' : 'password';
+            signupPwdToggle.textContent = isHidden ? '🙈' : '👁️';
+        });
+
+        // Demo Button
+        demoBtn.addEventListener('click', () => {
+            email.value = 'demo@smartexpensive.com';
+            password.value = 'demo123456';
+            email.focus();
+        });
+
+        // Email Validation
+        function validateEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        // Login Form Submit
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            emailError.textContent = '';
+            passwordError.textContent = '';
+            formMessage.textContent = '';
+            formMessage.className = 'message';
+
+            let isValid = true;
+
+            if (!email.value.trim()) {
+                emailError.textContent = 'Email is required';
+                isValid = false;
+            } else if (!validateEmail(email.value.trim())) {
+                emailError.textContent = 'Please enter a valid email';
+                isValid = false;
+            }
+
+            if (!password.value) {
+                passwordError.textContent = 'Password is required';
+                isValid = false;
+            } else if (password.value.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            localStorage.setItem('smartexpensive.remember', remember.checked ? 'true' : 'false');
+            if (remember.checked) {
+                localStorage.setItem('smartexpensive.email', email.value.trim());
+            }
+
+            formMessage.textContent = 'Signing in...';
+            formMessage.className = 'message';
+
+            setTimeout(() => {
+                if (password.value === 'demo123456' || email.value.endsWith('@smartexpensive.com')) {
+                    formMessage.textContent = '✓ Success! Redirecting...';
+                    formMessage.className = 'message success';
+                    setTimeout(() => window.location.href = './dashboard.html', 1200);
+                } else {
+                    formMessage.textContent = '✗ Invalid credentials';
+                    formMessage.className = 'message error';
+                }
+            }, 800);
+        });
+
+        // Signup Form Submit
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('signupEmailError').textContent = '';
+            document.getElementById('signupPasswordError').textContent = '';
+            signupMessage.textContent = '';
+            signupMessage.className = 'message';
+
+            let isValid = true;
+
+            if (!fullname.value.trim()) {
+                document.getElementById('nameError').textContent = 'Full name is required';
+                isValid = false;
+            }
+
+            if (!signupEmail.value.trim()) {
+                document.getElementById('signupEmailError').textContent = 'Email is required';
+                isValid = false;
+            } else if (!validateEmail(signupEmail.value.trim())) {
+                document.getElementById('signupEmailError').textContent = 'Please enter a valid email';
+                isValid = false;
+            }
+
+            if (!signupPassword.value) {
+                document.getElementById('signupPasswordError').textContent = 'Password is required';
+                isValid = false;
+            } else if (signupPassword.value.length < 8) {
+                document.getElementById('signupPasswordError').textContent = 'Password must be at least 8 characters';
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            signupMessage.textContent = 'Creating account...';
+            signupMessage.className = 'message';
+
+            setTimeout(() => {
+                signupMessage.textContent = '✓ Account created! Redirecting...';
+                signupMessage.className = 'message success';
+                setTimeout(() => window.location.href = './dashboard.html', 1200);
+            }, 1000);
+        });
+
+        // Social Login Functions
+        function loginWithGoogle() {
+            console.log('Google login initiated');
+            // Integrate with Google OAuth API
+            alert('Google login - Integrate with Google OAuth 2.0');
+        }
+
+        function loginWithMicrosoft() {
+            console.log('Microsoft login initiated');
+            // Integrate with Microsoft Azure AD
+            alert('Microsoft login - Integrate with Microsoft Azure AD');
+        }
+
+        function loginWithApple() {
+            console.log('Apple login initiated');
+            // Integrate with Apple Sign In
+            alert('Apple login - Integrate with Apple Sign In');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker - Manage Your Finances</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/main.css">
+    <style>
+        /* FEATURE SLIDESHOW STYLES */
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+
+        /* Features Slideshow Wrapper */
+        .features-slideshow {
+            position: relative;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-slide {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .feature-slide.active {
+            opacity: 1;
+            position: relative;
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            animation: slideInFeature 0.8s ease-in-out;
+        }
+
+        @keyframes slideInFeature {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon.analytics {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        }
+
+        .feature-icon.budget {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        }
+
+        .feature-icon.mobile {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        }
+
+        .feature-icon.security {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+        }
+
+        .feature-icon.recurring {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .feature-icon.export {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        }
+
+        .feature-icon:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .feature-slide h3 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .feature-slide p {
+            font-size: 18px;
+            color: #64748b;
+            max-width: 600px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .feature-animation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 100px;
+        }
+
+        /* Animation Elements */
+        .chart-bar {
+            width: 15px;
+            height: 100px;
+            background: linear-gradient(180deg, #1e40af, #0891b2);
+            border-radius: 4px;
+            animation: barGrow 2s ease-in-out infinite;
+        }
+
+        .bar-1 { animation-delay: 0s; }
+        .bar-2 { animation-delay: 0.3s; }
+        .bar-3 { animation-delay: 0.6s; }
+
+        @keyframes barGrow {
+            0%, 100% { height: 30px; }
+            50% { height: 100px; }
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .progress-ring svg {
+            width: 100%;
+            height: 100%;;
+            transform: rotate(-90deg);
+        }
+
+        .progress-circle {
+            fill: none;
+            stroke: #1e40af;
+            stroke-width: 8;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 62.8;
+            animation: circleProgress 2s ease-in-out infinite;
+        }
+
+        @keyframes circleProgress {
+            0%, 100% { stroke-dashoffset: 62.8; }
+            50% { stroke-dashoffset: 188.4; }
+        }
+
+        .progress-ring span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e40af;
+        }
+
+        .phone-frame {
+            width: 60px;
+            height: 100px;
+            border: 3px solid #1e40af;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1e40af, #0891b2);
+            padding: 8px;
+            animation: phoneFloat 2s ease-in-out infinite;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+        }
+
+        @keyframes phoneFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .lock-icon-anim {
+            font-size: 80px;
+            color: #16a34a;
+            animation: lockBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes lockBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .recurring-cycle {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .cycle-dot {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #1e40af, #0891b2);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            animation: orbitCycle 3s linear infinite;
+        }
+
+        @keyframes orbitCycle {
+            from { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+        }
+
+        .document-stack {
+            display: flex;
+            gap: -20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .doc {
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e40af, #0891b2);
+            border-radius: 4px;
+            position: relative;
+            animation: docStack 2s ease-in-out infinite;
+        }
+
+        .doc-1 { animation-delay: 0s; }
+        .doc-2 { animation-delay: 0.3s; margin-left: -20px; }
+        .doc-3 { animation-delay: 0.6s; margin-left: -20px; }
+
+        @keyframes docStack {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            50% { transform: translateY(-15px) rotateZ(5deg); }
+        }
+
+        /* Navigation Buttons */
+        .slide-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .slide-btn {
+            background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 22px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .slide-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(30, 64, 175, 0.4);
+        }
+
+        .slide-btn:active {
+            transform: scale(0.95);
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .slide-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-dot:hover {
+            background-color: #94a3b8;
+        }
+
+        .slide-dot.active {
+            background: linear-gradient(135deg, #1e40af, #0891b2);
+            transform: scale(1.4);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.4);
+        }
+
+        /* Progress Bar */
+        .slide-progress-bar {
+            width: 100%;
+            height: 5px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e40af, #0891b2);
+            border-radius: 3px;
+            animation: progressMove 5s ease-in-out;
+        }
+
+        @keyframes progressMove {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        /* Slide Counter */
+        .slide-counter {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .features-slideshow {
+                padding: 40px 20px;
+            }
+
+            .slideshow-container {
+                min-height: 450px;
+            }
+
+            .feature-icon {
+                width: 100px;
+                height: 100px;
+                font-size: 50px;
+            }
+
+            .feature-slide h3 {
+                font-size: 28px;
+            }
+
+            .feature-slide p {
+                font-size: 16px;
+            }
+
+            .slide-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .section-subtitle {
+                font-size: 16px;
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-slideshow {
+                padding: 30px 15px;
+            }
+
+            .slideshow-container {
+                min-height: 400px;
+            }
+
+            .feature-slide {
+                padding: 20px 10px;
+            }
+
+            .feature-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+
+            .feature-slide h3 {
+                font-size: 24px;
+            }
+
+            .feature-slide p {
+                font-size: 14px;
+            }
+
+            .feature-animation {
+                min-height: 80px;
+            }
+
+            .chart-bar {
+                width: 12px;
+                height: 80px;
+            }
+
+            .phone-frame {
+                width: 50px;
+                height: 80px;
+            }
+
+            .slide-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+
+            .slide-dot {
+                width: 12px;
+                height: 12px;
+            }
+
+            .slide-controls {
+                gap: 15px;
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-wallet"></i>
+                <span>Smart Expense</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-btn">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Animation -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Smart Expense <span class="gradient-text">Tracker</span>
+                </h1>
+                <p class="hero-subtitle">Take control of your finances with AI-powered expense tracking and smart analytics</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Start Tracking</button>
+                    <button class="btn btn-secondary">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="floating-card card-1">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Credit Card</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Cash</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-wallet"></i>
+                    <span>Wallet</span>
+                </div>
+                <div class="floating-sphere"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section with Slideshow -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <p class="section-subtitle">Powerful features designed for you</p>
+            
+            <!-- Slideshow -->
+            <div class="features-slideshow">
+                <div class="slideshow-container">
+                    <!-- Slide 1: Smart Analytics -->
+                    <div class="feature-slide active">
+                        <div class="feature-card">
+                            <div class="feature-icon analytics">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>Smart Analytics</h3>
+                            <p>Visualize your spending patterns with detailed charts and AI-powered insights</p>
+                            <div class="feature-animation">
+                                <div class="chart-bar bar-1"></div>
+                                <div class="chart-bar bar-2"></div>
+                                <div class="chart-bar bar-3"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Budget Planning -->
+                    <div class="feature-slide">
+                        <div class="feature-card">
+                            <div class="feature-icon budget">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Budget Planning</h3>
+                            <p>Set and track budgets across categories with smart notifications</p>
+                            <div class="feature-animation">
+                                <div class="progress-ring">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="40" class="progress-circle"></circle>
+                                    </svg>
+                                    <span>75%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Mobile Friendly -->
+                    <div class="feature-slide">
+                        <div class="feature-card">
+                            <div class="feature-icon mobile">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Mobile Friendly</h3>
+                            <p>Access your expenses anytime, anywhere with our responsive app</p>
+                            <div class="feature-animation">
+                                <div class="phone-frame">
+                                    <div class="phone-screen"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Secure & Private -->
+                    <div class="feature-slide">
+                        <div class="feature-card">
+                            <div class="feature-icon security">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3>Secure & Private</h3>
+                            <p>Military-grade encryption protects your financial data 24/7</p>
+                            <div class="feature-animation">
+                                <div class="lock-icon-anim">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5: Recurring Expenses -->
+                    <div class="feature-slide">
+                        <div class="feature-card">
+                            <div class="feature-icon recurring">
+                                <i class="fas fa-redo"></i>
+                            </div>
+                            <h3>Recurring Expenses</h3>
+                            <p>Automatically track subscriptions and recurring bills</p>
+                            <div class="feature-animation">
+                                <div class="recurring-cycle">
+                                    <div class="cycle-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 6: Export Reports -->
+                    <div class="feature-slide">
+                        <div class="feature-card">
+                            <div class="feature-icon export">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h3>Export Reports</h3>
+                            <p>Generate comprehensive reports in PDF, Excel, and more formats</p>
+                            <div class="feature-animation">
+                                <div class="document-stack">
+                                    <div class="doc doc-1"></div>
+                                    <div class="doc doc-2"></div>
+                                    <div class="doc doc-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="slide-controls">
+                    <button class="slide-btn" onclick="previousFeature()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slide-dots">
+                        <button class="slide-dot active" onclick="goToFeature(0)"></button>
+                        <button class="slide-dot" onclick="goToFeature(1)"></button>
+                        <button class="slide-dot" onclick="goToFeature(2)"></button>
+                        <button class="slide-dot" onclick="goToFeature(3)"></button>
+                        <button class="slide-dot" onclick="goToFeature(4)"></button>
+                        <button class="slide-dot" onclick="goToFeature(5)"></button>
+                    </div>
+                    <button class="slide-btn" onclick="nextFeature()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="slide-progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <!-- Counter -->
+                <div class="slide-counter">
+                    <span id="feature-current">1</span> / <span id="feature-total">6</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview Section -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="dashboard-container">
+            <h2 class="section-title">Your Smart Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <!-- Balance Card -->
+                <div class="dashboard-card balance-card">
+                    <div class="card-header">
+                        <h3>Total Balance</h3>
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="card-amount">$12,450.50</div>
+                    <div class="card-subtext">+$1,250.00 this month</div>
+                    <div class="card-chart">
+                        <canvas id="balanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Expense Card -->
+                <div class="dashboard-card expense-card">
+                    <div class="card-header">
+                        <h3>Monthly Expenses</h3>
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="card-amount negative">-$3,240.00</div>
+                    <div class="card-subtext">32% of budget used</div>
+                    <div class="expense-categories">
+                        <div class="category-item">
+                            <span class="category-label">Food</span>
+                            <div class="category-bar">
+                                <div class="category-fill" style="width: 35%"></div>
+                            </div>
+                            <span class="category-amount">$850</span>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-label">Transport</span>
+                            <div class="category-bar">
+                                <div class="category-fill" style="width: 25%"></div>
+                            </div>
+                            <span class="category-amount">$620</span>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-label">Entertainment</span>
+                            <div class="category-bar">
+                                <div class="category-fill" style="width: 20%"></div>
+                            </div>
+                            <span class="category-amount">$490</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Income Card -->
+                <div class="dashboard-card income-card">
+                    <div class="card-header">
+                        <h3>Total Income</h3>
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="card-amount positive">+$5,690.00</div>
+                    <div class="card-subtext">From 3 sources</div>
+                    <div class="income-sources">
+                        <div class="source-item">
+                            <img src="https://via.placeholder.com/40" alt="Salary">
+                            <div class="source-info">
+                                <span class="source-name">Salary</span>
+                                <span class="source-amount">$4,500</span>
+                            </div>
+                        </div>
+                        <div class="source-item">
+                            <img src="https://via.placeholder.com/40" alt="Freelance">
+                            <div class="source-info">
+                                <span class="source-name">Freelance</span>
+                                <span class="source-amount">$890</span>
+                            </div>
+                        </div>
+                        <div class="source-item">
+                            <img src="https://via.placeholder.com/40" alt="Investment">
+                            <div class="source-info">
+                                <span class="source-name">Investment</span>
+                                <span class="source-amount">$300</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="dashboard-card transactions-card">
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="transactions-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon coffee">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Coffee Shop</span>
+                                <span class="transaction-time">Today, 10:30 AM</span>
+                            </div>
+                            <span class="transaction-amount">-$5.50</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon grocery">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Grocery Store</span>
+                                <span class="transaction-time">Yesterday, 5:15 PM</span>
+                            </div>
+                            <span class="transaction-amount">-$67.80</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon salary">
+                                <i class="fas fa-money-bill"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Salary Deposit</span>
+                                <span class="transaction-time">2 days ago</span>
+                            </div>
+                            <span class="transaction-amount positive">+$4,500.00</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon movie">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Movie Tickets</span>
+                                <span class="transaction-time">3 days ago</span>
+                            </div>
+                            <span class="transaction-amount">-$28.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Overview -->
+                <div class="dashboard-card budget-card">
+                    <div class="card-header">
+                        <h3>Budget Status</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="budget-items">
+                        <div class="budget-item">
+                            <div class="budget-title">
+                                <span>Food & Dining</span>
+                                <span class="budget-percent">70%</span>
+                            </div>
+                            <div class="budget-bar">
+                                <div class="budget-fill" style="width: 70%"></div>
+                            </div>
+                            <div class="budget-details">
+                                <span>$700 / $1000</span>
+                            </div>
+                        </div>
+                        <div class="budget-item">
+                            <div class="budget-title">
+                                <span>Transportation</span>
+                                <span class="budget-percent">45%</span>
+                            </div>
+                            <div class="budget-bar">
+                                <div class="budget-fill" style="width: 45%"></div>
+                            </div>
+                            <div class="budget-details">
+                                <span>$225 / $500</span>
+                            </div>
+                        </div>
+                        <div class="budget-item">
+                            <div class="budget-title">
+                                <span>Entertainment</span>
+                                <span class="budget-percent">85%</span>
+                            </div>
+                            <div class="budget-bar">
+                                <div class="budget-fill" style="width: 85%"></div>
+                            </div>
+                            <div class="budget-details">
+                                <span>$170 / $200</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Card -->
+                <div class="dashboard-card stats-card">
+                    <div class="card-header">
+                        <h3>Statistics</h3>
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Transactions</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$892</div>
+                            <div class="stat-label">Avg. Expense</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">92%</div>
+                            <div class="stat-label">On Budget</div>
+                        </div>
+                    </div>
+                    <canvas id="statsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-container">
+            <h2>Ready to Master Your Finances?</h2>
+            <p>Start tracking, analyzing, and optimizing your expenses today</p>
+            <button class="btn btn-primary btn-large">Get Started Free</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-wallet"></i>
+                    <span>Smart Expense Tracker</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Blog</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Smart Expense Tracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="../static/js/main.js"></script>
+    
+    <script>
+        let currentFeatureIndex = 0;
+        const totalFeatures = 6;
+        let autoFeatureTimer;
+
+        function showFeature(index) {
+            const slides = document.querySelectorAll('.feature-slide');
+            const dots = document.querySelectorAll('.slide-dot');
+
+            // Wrap around
+            if (index >= totalFeatures) currentFeatureIndex = 0;
+            if (index < 0) currentFeatureIndex = totalFeatures - 1;
+
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            // Show current slide
+            slides[currentFeatureIndex].classList.add('active');
+            dots[currentFeatureIndex].classList.add('active');
+
+            // Update counter
+            document.getElementById('feature-current').textContent = currentFeatureIndex + 1;
+
+            // Restart auto-advance timer
+            clearInterval(autoFeatureTimer);
+            autoFeatureTimer = setInterval(() => {
+                nextFeature();
+            }, 6000);
+        }
+
+        function nextFeature() {
+            currentFeatureIndex++;
+            showFeature(currentFeatureIndex);
+        }
+
+        function previousFeature() {
+            currentFeatureIndex--;
+            showFeature(currentFeatureIndex);
+        }
+
+        function goToFeature(index) {
+            currentFeatureIndex = index;
+            showFeature(currentFeatureIndex);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('feature-total').textContent = totalFeatures;
+            showFeature(currentFeatureIndex);
+        });
+    </script>
+</body>
+</html>

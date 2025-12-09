@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Expense Tracker</title>
+
+    <style>
+        :root {
+            --theme-start: #667eea;
+            --theme-end: #764ba2;
+            --btn-text: #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, var(--theme-start), var(--theme-end));
+            color: #111;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .top-box {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .info-box {
+            width: 45%;
+        }
+
+        .expense-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Horizontal input area */
+        .expense-input-box {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: linear-gradient(90deg, var(--theme-start), var(--theme-end));
+            color: var(--btn-text);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .gray-btn {
+            background: gray;
+        }
+
+        button.delete-btn {
+            background: crimson;
+            padding: 5px 10px;
+            margin-left: 10px;
+        }
+
+        .expense-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e3e3e3;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bar {
+            height: 10px;
+            background: linear-gradient(90deg, var(--theme-start), var(--theme-end));
+            border-radius: 5px;
+        }
+
+        .bar-bg {
+            width: 100%;
+            background: #d8e2f1;
+            height: 10px;
+            border-radius: 5px;
+        }
+
+        /* Modal styles */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .modal {
+            background: #fff;
+            padding: 20px;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #111;
+        }
+
+        .show { display: flex !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2 style="text-align: center;">Simple Expense Tracker</h2>
+
+    <!-- SUMMARY BOX -->
+    <div class="top-box">
+        <div class="info-box">
+            <h3>Total Spent Today</h3>
+            <div id="totalSpent" style="font-size: 28px; font-weight: bold;">₹0</div>
+
+            <h4>Set today's budget (₹)</h4>
+            <input type="number" id="budgetInput" placeholder="e.g., 1000">
+            <br><br>
+
+            <button onclick="setBudget()">Set</button>
+            <button onclick="clearBudget()" class="gray-btn">Clear</button>
+            <button onclick="resetBudget()" style="background:#444;">Reset Budget</button>
+        </div>
+
+        <div class="info-box">
+            <h3>Remaining Budget</h3>
+            <div id="remainingBudget" style="font-size: 28px; font-weight: bold;">₹0</div>
+        </div>
+    </div>
+
+    <!-- ADD EXPENSE SECTION -->
+    <div class="expense-section">
+        <h3>Add Expense</h3>
+
+        <div class="expense-input-box">
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category">
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Fun</option>
+                    <option>Bills</option>
+                    <option>Shopping</option>
+                    <option>Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="amount" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+                <label>Note</label>
+                <input type="text" id="note" placeholder="coffee, taxi...">
+            </div>
+
+            <button onclick="addExpense()">Add Expense</button>
+
+        </div>
+
+        <!-- CATEGORY BARS -->
+        <div id="category-bars-container">
+            <h3>Spending by Category</h3>
+            <div id="bars"></div>
+        </div>
+    </div>
+
+    <!-- EXPENSE LIST -->
+    <div class="expense-section" id="expensesSection">
+        <h3>Expenses</h3>
+        <div id="expenseList"></div>
+    </div>
+
+</div>
+
+<!-- Modal -->
+<div id="budgetModalBackdrop" class="modal-backdrop">
+    <div class="modal">
+        <h3>You exceeded your budget</h3>
+        <div id="modalBody"></div>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="hideBudgetModal()">Dismiss</button>
+            <button onclick="goToExpenses()">Go to Expenses</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let expenses = [];
+    let budget = 0;
+    let modalVisible = false;
+
+    const categories = ["Food", "Travel", "Fun", "Bills", "Shopping", "Others"];
+
+    function setBudget() {
+        budget = Number(document.getElementById("budgetInput").value) || 0;
+        updateUI();
+    }
+
+    function clearBudget() {
+        budget = 0;
+        document.getElementById("budgetInput").value = "";
+        hideBudgetModal();
+        updateUI();
+    }
+
+    // ⭐ NEW: Reset Budget button
+    function resetBudget() {
+        budget = 0;
+        document.getElementById("budgetInput").value = "";
+        hideBudgetModal();
+        updateUI();
+    }
+
+    function addExpense() {
+        const category = document.getElementById("category").value;
+        const amount = Number(document.getElementById("amount").value);
+        const note = document.getElementById("note").value;
+
+        if (!amount || amount <= 0) return alert("Enter a valid amount");
+
+        expenses.push({ category, amount, note });
+
+        updateUI();
+
+        // clear fields
+        document.getElementById("category").value = "Food";
+        document.getElementById("amount").value = "";
+        document.getElementById("note").value = "";
+        document.getElementById("amount").focus();
+    }
+
+    function deleteExpense(index) {
+        expenses.splice(index, 1);
+        updateUI();
+    }
+
+    function updateUI() {
+        const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+        document.getElementById("totalSpent").innerText = "₹" + total;
+        document.getElementById("remainingBudget").innerText = "₹" + (budget - total);
+
+        const listDiv = document.getElementById("expenseList");
+        listDiv.innerHTML = "";
+
+        expenses.forEach((e, i) => {
+            listDiv.innerHTML += `
+                <div class="expense-item">
+                    <div>${e.category} — ₹${e.amount} <small>(${e.note})</small></div>
+                    <button class="delete-btn" onclick="deleteExpense(${i})">Delete</button>
+                </div>`;
+        });
+
+        const categoryTotals = {};
+        categories.forEach(c => categoryTotals[c] = 0);
+        expenses.forEach(e => categoryTotals[e.category] += e.amount);
+
+        const max = Math.max(...Object.values(categoryTotals), 1);
+        const barsDiv = document.getElementById("bars");
+        barsDiv.innerHTML = "";
+
+        categories.forEach(c => {
+            const width = (categoryTotals[c] / max) * 100;
+            barsDiv.innerHTML += `
+                <div>
+                    <strong>${c}</strong> — ₹${categoryTotals[c]}
+                    <div class="bar-bg">
+                        <div class="bar" style="width: ${width}%"></div>
+                    </div>
+                </div><br>`;
+        });
+
+        if (budget > 0 && total > budget) showBudgetModal(total, budget);
+        else hideBudgetModal();
+    }
+
+    function showBudgetModal(total, budgetVal) {
+        const modal = document.getElementById("budgetModalBackdrop");
+        const body = document.getElementById("modalBody");
+
+        body.innerHTML = `
+            <p>Budget: <strong>₹${budgetVal}</strong></p>
+            <p>Spent: <strong>₹${total}</strong></p>
+            <p style="color:#b00020;">You are over the limit.</p>
+        `;
+
+        modal.classList.add("show");
+        modalVisible = true;
+    }
+
+    function hideBudgetModal() {
+        const modal = document.getElementById("budgetModalBackdrop");
+        modal.classList.remove("show");
+        modalVisible = false;
+    }
+
+    function goToExpenses() {
+        hideBudgetModal();
+        document.getElementById("expensesSection")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+</script>
+
+</body>
+</html>
